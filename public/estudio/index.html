@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100d0f">
+  <title>Estúdio 3D | Associação 641</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Kalam:wght@400;700&family=Permanent+Marker&family=Playfair+Display:ital,wght@0,700;1,700&family=Special+Elite&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="site-shell">
+    <header class="site-header">
+      <a class="brand" href="/">
+        <img src="641-logo-white.png" alt="641" class="brand-logo" width="65" height="38">
+        <span>Associação 641</span>
+      </a>
+      <nav class="header-nav" aria-label="Navegação">
+        <a href="../simulador/" data-i18n="navSim">Simulador Acústico</a>
+        <a href="/" data-i18n="navBack">← Revista</a>
+        <div class="lang-toggle" role="group" aria-label="Idioma">
+          <button class="lang-pill" type="button" data-lang="pt" aria-pressed="true">PT</button>
+          <button class="lang-pill" type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </nav>
+    </header>
+
+    <main class="site-main">
+      <section class="page-heading">
+        <h1 class="cutout-title" id="page-title" aria-label="Estúdio">
+          <span class="cutout-word">
+            <span class="cutout-letter" aria-hidden="true">E</span><span class="cutout-letter" aria-hidden="true">s</span><span class="cutout-letter" aria-hidden="true">t</span><span class="cutout-letter" aria-hidden="true">ú</span><span class="cutout-letter" aria-hidden="true">d</span><span class="cutout-letter" aria-hidden="true">i</span><span class="cutout-letter" aria-hidden="true">o</span>
+          </span>
+        </h1>
+        <p data-i18n="intro">Faz uma visita 3D à nossa sala de ensaios. Arrasta para rodar, faz zoom para entrar no espaço e explora todos os cantos do estúdio.</p>
+      </section>
+
+      <section class="viewer" id="viewer-box" aria-label="Visita 3D ao estúdio">
+        <div class="toolbar">
+          <div class="view-switch" role="group" aria-label="Vistas da câmara">
+            <button class="view-button" type="button" id="btn-view-interior" data-preset="interior" aria-pressed="true" data-i18n="viewInterior">Interior</button>
+            <button class="view-button" type="button" id="btn-view-geral" data-preset="geral" aria-pressed="false" data-i18n="viewGeneral">Geral</button>
+            <button class="view-button" type="button" id="btn-view-topo" data-preset="topo" aria-pressed="false" data-i18n="viewTop">Topo</button>
+          </div>
+          <div class="toolbar-actions" aria-label="Controlos da câmara">
+            <button class="view-button zoom" type="button" id="btn-zoom-out" aria-label="Afastar">−</button>
+            <button class="view-button zoom" type="button" id="btn-zoom-in" aria-label="Aproximar">+</button>
+            <button class="view-button" type="button" id="btn-reset" data-i18n="resetView">Centrar</button>
+            <button class="view-button" type="button" id="btn-fullscreen">Ecrã inteiro</button>
+          </div>
+        </div>
+
+        <div class="stage" id="tour-stage">
+          <canvas id="tour-canvas" tabindex="0" aria-label="Visita interativa em 3D ao estúdio da Associação 641"></canvas>
+          <div class="stage-hint" data-i18n="stageHint">Arrasta para rodar · Scroll ou pinça para aproximar · Botão direito para mover · Duplo clique para focar</div>
+
+          <div class="loading-overlay" id="loading-overlay" role="status" aria-live="polite">
+            <div class="loading-box">
+              <p class="loading-text" id="loading-text">A carregar o estúdio 3D… 0%</p>
+              <div class="loading-bar-track" aria-hidden="true">
+                <div class="loading-bar-fill" id="loading-bar"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="statusbar">
+          <div class="legend" aria-label="Controlos disponíveis">
+            <span><i class="dot dot-yellow"></i><span data-i18n="legendOrbit">Órbita 360°</span></span>
+            <span><i class="dot dot-pink"></i><span data-i18n="legendZoom">Zoom</span></span>
+            <span><i class="dot dot-teal"></i><span data-i18n="legendPan">Pan (botão direito)</span></span>
+            <span data-i18n="legendDblClick">Duplo clique: focar</span>
+          </div>
+          <div class="status-toggles">
+            <button class="view-button" type="button" id="btn-autorotate" aria-pressed="false" data-i18n="autoRotate">Auto-rodar</button>
+            <button class="view-button" type="button" id="btn-cutaway" aria-pressed="true" data-i18n="cutaway">Corte exterior</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="sim-cta-card" aria-label="Simulador acústico">
+        <span class="card-tape" aria-hidden="true"></span>
+        <div class="sim-cta-copy">
+          <h2 data-i18n="ctaHeading">Queres simular a acústica da sala?</h2>
+          <p data-i18n="ctaBody">Experimenta posicionar os músicos, a bateria e as colunas no nosso simulador acústico para descobrir onde colocar os painéis acústicos.</p>
+        </div>
+        <a class="btn-primary sim-cta-btn" href="../simulador/" data-i18n="ctaBtn">Simular acústica da sala →</a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span class="footer-tagline" data-i18n="footerTagline">Feito com barulho em Oeiras.</span>
+      <a href="/">641.pt ↗</a>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "assoc641.locale";
+      const STRINGS = {
+        pt: {
+          docTitle: "Estúdio 3D | Associação 641",
+          heading: "Estúdio",
+          navSim: "Simulador Acústico",
+          navBack: "← Revista",
+          intro: "Faz uma visita 3D à nossa sala de ensaios. Arrasta para rodar, faz zoom para entrar no espaço e explora todos os cantos do estúdio.",
+          viewInterior: "Interior",
+          viewGeneral: "Geral",
+          viewTop: "Topo",
+          resetView: "Centrar",
+          fullscreenEnter: "Ecrã inteiro",
+          fullscreenExit: "Sair de ecrã inteiro",
+          stageHint: "Arrasta para rodar · Scroll ou pinça para aproximar · Botão direito para mover · Duplo clique para focar",
+          legendOrbit: "Órbita 360°",
+          legendZoom: "Zoom",
+          legendPan: "Pan (botão direito)",
+          legendDblClick: "Duplo clique: focar",
+          autoRotate: "Auto-rodar",
+          cutaway: "Corte exterior",
+          ctaHeading: "Queres simular a acústica da sala?",
+          ctaBody: "Experimenta posicionar os músicos, a bateria e as colunas no nosso simulador acústico para descobrir onde colocar os painéis acústicos.",
+          ctaBtn: "Simular acústica da sala →",
+          footerTagline: "Feito com barulho em Oeiras.",
+          loadingProgress: "A carregar o estúdio 3D… {pct}%",
+          loadingGeneric: "A carregar o estúdio 3D…",
+          webglError: "O teu browser não suporta WebGL para mostrar o modelo 3D.",
+          loadError: "Não foi possível carregar o modelo 3D do estúdio."
+        },
+        en: {
+          docTitle: "3D Studio | Associação 641",
+          heading: "Studio",
+          navSim: "Acoustic Simulations",
+          navBack: "← Magazine",
+          intro: "Take a 3D virtual tour of our rehearsal room. Drag to orbit, zoom in to step inside, and explore every corner of the studio.",
+          viewInterior: "Interior",
+          viewGeneral: "Overview",
+          viewTop: "Top",
+          resetView: "Reset",
+          fullscreenEnter: "Fullscreen",
+          fullscreenExit: "Exit fullscreen",
+          stageHint: "Drag to orbit · Scroll or pinch to zoom · Right-click to pan · Double-click to focus",
+          legendOrbit: "360° Orbit",
+          legendZoom: "Zoom",
+          legendPan: "Pan (right-click)",
+          legendDblClick: "Double-click: focus",
+          autoRotate: "Auto-rotate",
+          cutaway: "Exterior cutaway",
+          ctaHeading: "Want to simulate the room's acoustics?",
+          ctaBody: "Try placing the musicians, drums and speakers in our acoustic simulator to find the best spots for the acoustic panels.",
+          ctaBtn: "Open acoustic simulations →",
+          footerTagline: "Made with noise in Oeiras.",
+          loadingProgress: "Loading 3D studio… {pct}%",
+          loadingGeneric: "Loading 3D studio…",
+          webglError: "Your browser does not support WebGL to display the 3D model.",
+          loadError: "Could not load the 3D studio model."
+        }
+      };
+
+      function getLocale() {
+        try {
+          const saved = window.localStorage.getItem(STORAGE_KEY);
+          if (saved === "en" || saved === "pt") return saved;
+        } catch {}
+        return "pt";
+      }
+
+      function renderCutoutTitle(el, text) {
+        if (!el) return;
+        el.setAttribute("aria-label", text);
+        const words = text.trim().split(/\s+/);
+        el.replaceChildren(
+          ...words.map((word) => {
+            const wSpan = document.createElement("span");
+            wSpan.className = "cutout-word";
+            for (const ch of Array.from(word)) {
+              const lSpan = document.createElement("span");
+              lSpan.className = "cutout-letter";
+              lSpan.setAttribute("aria-hidden", "true");
+              lSpan.textContent = ch;
+              wSpan.appendChild(lSpan);
+            }
+            return wSpan;
+          })
+        );
+      }
+
+      let currentLocale = getLocale();
+
+      function applyLocale(next) {
+        currentLocale = next === "en" ? "en" : "pt";
+        try {
+          window.localStorage.setItem(STORAGE_KEY, currentLocale);
+        } catch {}
+        const dict = STRINGS[currentLocale];
+        document.documentElement.lang = currentLocale === "en" ? "en" : "pt-PT";
+        document.title = dict.docTitle;
+        renderCutoutTitle(document.getElementById("page-title"), dict.heading);
+        for (const el of document.querySelectorAll("[data-i18n]")) {
+          const key = el.getAttribute("data-i18n");
+          if (key && dict[key]) el.textContent = dict[key];
+        }
+        for (const btn of document.querySelectorAll(".lang-pill")) {
+          btn.setAttribute("aria-pressed", String(btn.dataset.lang === currentLocale));
+        }
+        window.dispatchEvent(new CustomEvent("studio:localechange", { detail: { locale: currentLocale } }));
+      }
+
+      for (const btn of document.querySelectorAll(".lang-pill")) {
+        btn.addEventListener("click", () => applyLocale(btn.dataset.lang));
+      }
+
+      window.StudioI18n = {
+        getLocale: () => currentLocale,
+        t: (key) => STRINGS[currentLocale][key] ?? key
+      };
+
+      applyLocale(currentLocale);
+    })();
+  </script>
+  <script type="module" src="tour.js"></script>
+</body>
+</html>

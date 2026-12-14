@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100d0f">
+  <title>Simulador Acústico | Associação 641</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Kalam:wght@400;700&family=Permanent+Marker&family=Playfair+Display:ital,wght@0,700;1,700&family=Special+Elite&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="site-header">
+      <a class="brand" href="/">
+        <img src="641-logo-white.png" alt="641" class="brand-logo" width="65" height="38">
+        <span>Associação 641</span>
+      </a>
+      <nav class="header-nav" aria-label="Navegação">
+        <a href="../estudio/" data-i18n="navStudio">Estúdio 3D</a>
+        <a href="/" data-i18n="navBack">← Revista</a>
+        <div class="lang-toggle" role="group" aria-label="Idioma">
+          <button class="lang-pill" type="button" data-lang="pt" aria-pressed="true">PT</button>
+          <button class="lang-pill" type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </nav>
+    </header>
+
+    <main class="site-main">
+      <section class="page-heading">
+        <h1 class="cutout-title" id="page-title" aria-label="Simulador Acústico">
+          <span class="cutout-word">
+            <span class="cutout-letter" aria-hidden="true">S</span><span class="cutout-letter" aria-hidden="true">i</span><span class="cutout-letter" aria-hidden="true">m</span><span class="cutout-letter" aria-hidden="true">u</span><span class="cutout-letter" aria-hidden="true">l</span><span class="cutout-letter" aria-hidden="true">a</span><span class="cutout-letter" aria-hidden="true">d</span><span class="cutout-letter" aria-hidden="true">o</span><span class="cutout-letter" aria-hidden="true">r</span>
+          </span>
+          <span class="cutout-word">
+            <span class="cutout-letter" aria-hidden="true">A</span><span class="cutout-letter" aria-hidden="true">c</span><span class="cutout-letter" aria-hidden="true">ú</span><span class="cutout-letter" aria-hidden="true">s</span><span class="cutout-letter" aria-hidden="true">t</span><span class="cutout-letter" aria-hidden="true">i</span><span class="cutout-letter" aria-hidden="true">c</span><span class="cutout-letter" aria-hidden="true">o</span>
+          </span>
+        </h1>
+        <p data-i18n="intro">Experimenta mover os músicos e as colunas na sala e clica em Simular para ver onde o som ricocheteia e qual a melhor posição para os painéis acústicos.</p>
+      </section>
+
+      <div class="workspace">
+        <div class="left-col">
+          <section class="viewer" aria-label="Modelo do estúdio">
+            <div class="toolbar">
+              <div class="view-switch" role="group" aria-label="Modo de visualização">
+                <button class="view-button" type="button" id="btn-orbit" aria-pressed="true" data-i18n="viewOrbit">3D (Órbita)</button>
+                <button class="view-button" type="button" id="btn-plan" aria-pressed="false" data-i18n="viewPlan">Planta</button>
+              </div>
+              <div class="toolbar-actions" aria-label="Controlos da câmara">
+                <button class="view-button zoom" type="button" id="btn-zoom-out" aria-label="Afastar">−</button>
+                <button class="view-button zoom" type="button" id="btn-zoom-in" aria-label="Aproximar">+</button>
+                <button class="view-button" type="button" id="btn-fit" data-i18n="fitView">Centrar</button>
+              </div>
+            </div>
+
+            <div class="stage">
+              <canvas id="studio-canvas" tabindex="0" aria-label="Vista interativa do estúdio. Arrasta um músico ou coluna para mover. Arrasta o espaço vazio para rodar ou mover a câmara."></canvas>
+              <div class="stage-hint" id="stage-hint">Arrasta pontos para mover · Arrasta o fundo para rodar em 3D</div>
+            </div>
+
+            <div class="statusbar">
+              <div class="legend">
+                <span><i class="dot source"></i><span data-i18n="legendSource">Coluna / Bateria</span></span>
+                <span><i class="dot sub"></i><span data-i18n="legendSub">Subwoofer</span></span>
+                <span><i class="dot listener"></i><span data-i18n="legendListener">Músico</span></span>
+                <span><i class="line covered"></i><span data-i18n="legendCovered">Reflexão tratada</span></span>
+                <span><i class="line hit"></i><span data-i18n="legendHit">Sem tratamento</span></span>
+                <span><i class="panel-swatch"></i><span data-i18n="legendPanel">Painel</span></span>
+              </div>
+            </div>
+          </section>
+
+          <section class="zine-results-card" aria-label="Resultados da simulação">
+            <span class="card-tape" aria-hidden="true"></span>
+            <div class="zine-card-header">
+              <img src="641-logo-white.png" alt="641" class="zine-card-logo" width="60" height="35">
+              <div class="zine-card-titles">
+                <span class="zine-card-org">Associação 641</span>
+                <span class="zine-card-sub" data-i18n="cardSub">Simulação acústica · 2.ª ordem</span>
+              </div>
+            </div>
+            <div class="zine-metrics">
+              <div class="zine-metric">
+                <span class="zine-label" data-i18n="metricGlobalLabel">REDUÇÃO GLOBAL</span>
+                <strong id="metric-score" class="score-stamp">—</strong>
+              </div>
+              <div class="zine-metric">
+                <span class="zine-label" data-i18n="metricBreakdownLabel">1.ª / 2.ª ORDEM</span>
+                <strong id="metric-breakdown" class="zine-value">—</strong>
+              </div>
+              <div class="zine-metric">
+                <span class="zine-label" data-i18n="metricPanelsLabel">PAINÉIS OTIMIZADOS</span>
+                <strong id="metric-panels" class="zine-value">0 / 7</strong>
+              </div>
+            </div>
+            <div class="zine-card-footer">
+              <span>500 Hz – 4 kHz</span>
+              <span>641.pt</span>
+            </div>
+          </section>
+
+          <section class="results-card" aria-label="Posicionamento ótimo dos painéis">
+            <div class="results-head">
+              <h2 data-i18n="resultsHeading">Posicionamento ótimo dos painéis</h2>
+              <span class="results-sub" id="results-meta" data-i18n="resultsMeta">5× padrão (60×135 cm) · 2× largos (90×135 cm)</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th data-i18n="colType">Tipo</th>
+                    <th data-i18n="colWall">Parede</th>
+                    <th data-i18n="colDistance">Distância na parede</th>
+                    <th data-i18n="colHeight">Centro (altura)</th>
+                  </tr>
+                </thead>
+                <tbody id="panels-tbody"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="how-it-works" aria-label="Como funciona">
+            <span class="sticker-label" data-i18n="howTitle">Como funciona?</span>
+            <p class="footnote" data-i18n="howBody">
+              Cálculo baseado no método das fontes-imagem em 3D sobre a geometria real da sala, traçando reflexões especulares nas paredes até 2.ª ordem nas bandas de 500 Hz a 4 kHz. Considera a diretividade nominal das TX408 (90°×60°), dispersão omnidirecional na bateria e absorção estimada de lã de rocha de 50 mm com caixa de ar (~30 mm), descontando portas, estore, prateleiras e sofá. Graves, difração, modos próprios da sala e tempo de reverberação (RT60) ficam fora deste modelo.
+            </p>
+          </section>
+        </div>
+
+        <aside class="controls" aria-label="Controlos da simulação">
+          <div class="control-section simulate-box">
+            <div class="simulate-row">
+              <button type="button" class="btn-primary" id="btn-simulate">Simular</button>
+              <button type="button" class="btn-quiet" id="btn-reset" data-i18n="btnReset">Repor</button>
+            </div>
+            <div class="stale-badge" id="stale-badge" hidden data-i18n-html="staleBadge">
+              Alterações por simular — clica em <b>Simular</b> para atualizar os painéis.
+            </div>
+          </div>
+
+          <div class="control-section">
+            <div class="section-head">
+              <h2><span data-i18n="musiciansTitle">Músicos</span> <span class="count-pill" id="musicians-count">3 / 6</span></h2>
+              <button type="button" class="btn-small" id="btn-add-musician" data-i18n="addMusician">+ Adicionar músico</button>
+            </div>
+            <div class="point-list" id="musicians-list" role="listbox" aria-label="Lista de músicos"></div>
+          </div>
+
+          <div class="control-section">
+            <div class="section-head">
+              <h2 data-i18n="gearTitle">Colunas e Bateria</h2>
+            </div>
+            <div class="point-grid" id="gear-list" role="listbox" aria-label="Colunas e Bateria"></div>
+          </div>
+
+          <div class="control-section selected-section">
+            <div class="section-head">
+              <h2><span data-i18n="selectedLabel">Selecionado:</span> <span id="sel-name" class="sel-accent">—</span></h2>
+            </div>
+
+            <div class="coord-grid">
+              <label>
+                <span>X (m)</span>
+                <input type="number" id="input-x" step="0.05">
+              </label>
+              <label>
+                <span>Y (m)</span>
+                <input type="number" id="input-y" step="0.05">
+              </label>
+              <label>
+                <span data-i18n="heightLabel">Altura (m)</span>
+                <input type="number" id="input-z" min="0.10" max="2.90" step="0.05">
+              </label>
+            </div>
+
+            <div id="orientation-controls" class="orientation-box" hidden>
+              <div class="slider-block">
+                <div class="slider-head">
+                  <label for="range-yaw" data-i18n="yawLabel">Direção</label>
+                  <div class="num-unit">
+                    <input type="number" id="input-yaw" min="0" max="359" step="1">
+                    <span>°</span>
+                  </div>
+                </div>
+                <input type="range" id="range-yaw" min="0" max="355" step="5">
+              </div>
+
+              <div class="slider-block" id="tilt-block">
+                <div class="slider-head">
+                  <label for="range-tilt" data-i18n="tiltLabel">Inclinação</label>
+                  <div class="num-unit">
+                    <input type="number" id="input-tilt" min="-45" max="45" step="1">
+                    <span>°</span>
+                  </div>
+                </div>
+                <input type="range" id="range-tilt" min="-45" max="45" step="1">
+              </div>
+            </div>
+
+            <p class="field-hint" id="sel-hint">Arrasta diretamente na sala para reposicionar.</p>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <span class="footer-tagline" data-i18n="footerTagline">Feito com barulho em Oeiras.</span>
+      <a href="/">641.pt ↗</a>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "assoc641.locale";
+      const STRINGS = {
+        pt: {
+          docTitle: "Simulador Acústico | Associação 641",
+          heading: "Simulador Acústico",
+          navStudio: "Estúdio 3D",
+          navBack: "← Revista",
+          intro: "Experimenta mover os músicos e as colunas na sala e clica em Simular para ver onde o som ricocheteia e qual a melhor posição para os painéis acústicos.",
+          viewOrbit: "3D (Órbita)",
+          viewPlan: "Planta",
+          fitView: "Centrar",
+          hintOrbit: "Arrasta pontos para mover · Arrasta o fundo para rodar em 3D",
+          hintPlan: "Arrasta pontos para mover · Arrasta o fundo para deslocar a planta",
+          legendSource: "Coluna / Bateria",
+          legendSub: "Subwoofer",
+          legendListener: "Músico",
+          legendCovered: "Reflexão tratada",
+          legendHit: "Sem tratamento",
+          legendPanel: "Painel",
+          cardSub: "Simulação acústica · 2.ª ordem",
+          metricGlobalLabel: "REDUÇÃO GLOBAL",
+          metricBreakdownLabel: "1.ª / 2.ª ORDEM",
+          metricPanelsLabel: "PAINÉIS OTIMIZADOS",
+          resultsHeading: "Posicionamento ótimo dos painéis",
+          resultsMeta: "5× padrão (60×135 cm) · 2× largos (90×135 cm)",
+          colType: "Tipo",
+          colWall: "Parede",
+          colDistance: "Distância na parede",
+          colHeight: "Centro (altura)",
+          howTitle: "Como funciona?",
+          howBody: "Cálculo baseado no método das fontes-imagem em 3D sobre a geometria real da sala, traçando reflexões especulares nas paredes até 2.ª ordem nas bandas de 500 Hz a 4 kHz. Considera a diretividade nominal das TX408 (90°×60°), dispersão omnidirecional na bateria e absorção estimada de lã de rocha de 50 mm com caixa de ar (~30 mm), descontando portas, estore, prateleiras e sofá. Graves, difração, modos próprios da sala e tempo de reverberação (RT60) ficam fora deste modelo.",
+          btnSimulate: "Simular",
+          btnSimulating: "A simular…",
+          btnReset: "Repor",
+          staleBadge: "Alterações por simular — clica em <b>Simular</b> para atualizar os painéis.",
+          musiciansTitle: "Músicos",
+          addMusician: "+ Adicionar músico",
+          gearTitle: "Colunas e Bateria",
+          selectedLabel: "Selecionado:",
+          heightLabel: "Altura (m)",
+          yawLabel: "Direção",
+          tiltLabel: "Inclinação",
+          hintTop: "0° aponta para a parede diagonal - Inclinação negativa aponta para baixo.",
+          hintSub: "O subwoofer aparece apenas para posicionamento e orientação.",
+          hintMusician: "Arrasta diretamente na sala ou ajusta as coordenadas.",
+          removePrefix: "Remover",
+          panelWide: "Largo (90×135 cm)",
+          panelStandard: "Padrão (60×135 cm)",
+          wallPrefix: "Parede",
+          musicianPrefix: "Músico",
+          drums: "Bateria",
+          topLeft: "TX408 Esq.",
+          topRight: "TX408 Dir.",
+          wallNames: [
+            "Parede larga",
+            "Parede direita",
+            "Parede estreita",
+            "Parede inclinada",
+            "Alcova (rampa)",
+            "Alcova (fundo)",
+            "Alcova (retorno)"
+          ],
+          footerTagline: "Feito com barulho em Oeiras."
+        },
+        en: {
+          docTitle: "Acoustic Simulations | Associação 641",
+          heading: "Acoustic Simulations",
+          navStudio: "3D Studio",
+          navBack: "← Magazine",
+          intro: "Move the musicians and speakers around the room and click Simulate to see where sound bounces and the optimal placement for the acoustic panels.",
+          viewOrbit: "3D (Orbit)",
+          viewPlan: "Floor plan",
+          fitView: "Reset",
+          hintOrbit: "Drag points to move · Drag background to orbit in 3D",
+          hintPlan: "Drag points to move · Drag background to pan the floor plan",
+          legendSource: "Speaker / Drums",
+          legendSub: "Subwoofer",
+          legendListener: "Musician",
+          legendCovered: "Treated reflection",
+          legendHit: "Untreated",
+          legendPanel: "Panel",
+          cardSub: "Acoustic simulation · 2nd order",
+          metricGlobalLabel: "OVERALL REDUCTION",
+          metricBreakdownLabel: "1ST / 2ND ORDER",
+          metricPanelsLabel: "OPTIMIZED PANELS",
+          resultsHeading: "Optimal panel placement",
+          resultsMeta: "5× standard (60×135 cm) · 2× wide (90×135 cm)",
+          colType: "Type",
+          colWall: "Wall",
+          colDistance: "Distance along wall",
+          colHeight: "Center (height)",
+          howTitle: "How does it work?",
+          howBody: "Calculation based on the 3D image-source method over the room's real geometry, tracing specular wall reflections up to 2nd order across the 500 Hz to 4 kHz bands. Accounts for nominal TX408 directivity (90°×60°), omnidirectional drum dispersion, and estimated absorption of 50 mm rockwool with a ~30 mm air gap, excluding doors, blinds, shelves and sofa. Bass frequencies, diffraction, room modes and reverberation time (RT60) are outside this model.",
+          btnSimulate: "Simulate",
+          btnSimulating: "Simulating…",
+          btnReset: "Reset",
+          staleBadge: "Unsimulated changes — click <b>Simulate</b> to update the panels.",
+          musiciansTitle: "Musicians",
+          addMusician: "+ Add musician",
+          gearTitle: "Speakers & Drums",
+          selectedLabel: "Selected:",
+          heightLabel: "Height (m)",
+          yawLabel: "Direction",
+          tiltLabel: "Tilt",
+          hintTop: "0° points toward the diagonal wall — Negative tilt aims downward.",
+          hintSub: "The subwoofer is shown for positioning and orientation only.",
+          hintMusician: "Drag directly inside the room or adjust coordinates.",
+          removePrefix: "Remove",
+          panelWide: "Wide (90×135 cm)",
+          panelStandard: "Standard (60×135 cm)",
+          wallPrefix: "Wall",
+          musicianPrefix: "Musician",
+          drums: "Drums",
+          topLeft: "TX408 Left",
+          topRight: "TX408 Right",
+          wallNames: [
+            "Wide wall",
+            "Right wall",
+            "Narrow wall",
+            "Slanted wall",
+            "Alcove (ramp)",
+            "Alcove (back)",
+            "Alcove (return)"
+          ],
+          footerTagline: "Made with noise in Oeiras."
+        }
+      };
+
+      function getLocale() {
+        try {
+          const saved = window.localStorage.getItem(STORAGE_KEY);
+          if (saved === "en" || saved === "pt") return saved;
+        } catch {}
+        return "pt";
+      }
+
+      function renderCutoutTitle(el, text) {
+        if (!el) return;
+        el.setAttribute("aria-label", text);
+        const words = text.trim().split(/\s+/);
+        el.replaceChildren(
+          ...words.map((word) => {
+            const wSpan = document.createElement("span");
+            wSpan.className = "cutout-word";
+            for (const ch of Array.from(word)) {
+              const lSpan = document.createElement("span");
+              lSpan.className = "cutout-letter";
+              lSpan.setAttribute("aria-hidden", "true");
+              lSpan.textContent = ch;
+              wSpan.appendChild(lSpan);
+            }
+            return wSpan;
+          })
+        );
+      }
+
+      let currentLocale = getLocale();
+
+      function applyLocale(next) {
+        currentLocale = next === "en" ? "en" : "pt";
+        try {
+          window.localStorage.setItem(STORAGE_KEY, currentLocale);
+        } catch {}
+        const dict = STRINGS[currentLocale];
+        document.documentElement.lang = currentLocale === "en" ? "en" : "pt-PT";
+        document.title = dict.docTitle;
+        renderCutoutTitle(document.getElementById("page-title"), dict.heading);
+        for (const el of document.querySelectorAll("[data-i18n]")) {
+          const key = el.getAttribute("data-i18n");
+          if (key && dict[key]) el.textContent = dict[key];
+        }
+        for (const el of document.querySelectorAll("[data-i18n-html]")) {
+          const key = el.getAttribute("data-i18n-html");
+          if (key && dict[key]) el.innerHTML = dict[key];
+        }
+        for (const btn of document.querySelectorAll(".lang-pill")) {
+          btn.setAttribute("aria-pressed", String(btn.dataset.lang === currentLocale));
+        }
+        window.dispatchEvent(new CustomEvent("studio:localechange", { detail: { locale: currentLocale } }));
+      }
+
+      for (const btn of document.querySelectorAll(".lang-pill")) {
+        btn.addEventListener("click", () => applyLocale(btn.dataset.lang));
+      }
+
+      window.SimI18n = {
+        getLocale: () => currentLocale,
+        t: (key) => STRINGS[currentLocale][key] ?? key,
+        dict: () => STRINGS[currentLocale]
+      };
+
+      applyLocale(currentLocale);
+    })();
+  </script>
+  <script src="studio-data.js"></script>
+  <script src="acoustics.js"></script>
+  <script src="renderer.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

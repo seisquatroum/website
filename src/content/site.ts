@@ -24,6 +24,7 @@ export const site = {
     sobre: { pt: "sobre", en: "about" },
     ajudar: { pt: "quero ajudar", en: "support us" },
     banda: { pt: "Bandas", en: "Bands" },
+    espaco: { pt: "Espaço", en: "Space" },
     parceiros: { pt: "parceiros", en: "partners" },
     contactos: { pt: "contactos", en: "contact" },
     noticias: { pt: "notícias", en: "news" },
@@ -113,9 +114,10 @@ export const site = {
         key: "studio",
         title: { pt: "SALAS DE ENSAIO", en: "REHEARSAL ROOMS" },
         hover: {
-          pt: "equipadas e a preços acessíveis",
-          en: "equipped and affordable",
+          pt: "equipadas e a preços acessíveis · visita 3D →",
+          en: "equipped and affordable · 3D tour →",
         },
+        href: "estudio/",
       },
       {
         key: "starting",
@@ -217,6 +219,36 @@ export const site = {
       pt: "Abriremos as candidaturas muito em breve!",
       en: "Applications will open very soon!",
     },
+  },
+
+  // ---------- O ESPAÇO (DIY + VISITA VIRTUAL) ----------
+  // Fotos usadas nesta secção: src/assets/espaco/
+  espaco: {
+    title: { pt: "O nosso espaço", en: "Our space" },
+    diySticker: { pt: "processo DIY", en: "DIY build" },
+    diyAlt: {
+      pinta: { pt: "Preparação e pintura da sala", en: "Prepping and painting the room" },
+      catarina: { pt: "Corte de madeira para os painéis", en: "Cutting wood for the panels" },
+      filipe: { pt: "Corte das ripas dos painéis", en: "Cutting panel timber strips" },
+      noite: { pt: "Corte noturno da estrutura", en: "Late-night frame cutting" },
+      estrutura: { pt: "Estruturas de madeira dos painéis", en: "Wooden panel frames" },
+      traseiro: { pt: "Traseiro do painel com lã de rocha", en: "Panel back with rockwool" },
+      ajusta: { pt: "Nivelamento do painel na parede", en: "Leveling the panel on the wall" },
+      insitu: { pt: "Primeiro painel instalado na sala", en: "First acoustic panel mounted" },
+    },
+    bandsAlt: {
+      armando: { pt: "Ensaio de voz e guitarra no estúdio", en: "Vocals and guitar rehearsal in the studio" },
+      armandoBia: { pt: "Sessão de ensaio e gravação no estúdio", en: "Rehearsal and recording session in the studio" },
+    },
+    tourTitle: {
+      pt: "Queres visitar o nosso espaço?",
+      en: "Want to visit our space?",
+    },
+    tourCta: {
+      pt: "Visita virtual 3D →",
+      en: "3D virtual tour →",
+    },
+    tourBadge: { pt: "MODELO 3D", en: "3D MODEL" },
   },
 
   // ---------- PARCEIROS ----------

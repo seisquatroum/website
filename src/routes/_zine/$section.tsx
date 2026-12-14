@@ -3,8 +3,13 @@ import { MAGAZINE_SECTION_ALIASES } from "../-magazine";
 
 export const Route = createFileRoute("/_zine/$section")({
   beforeLoad: ({ params }) => {
-    const key = params.section.toLowerCase();
-    if (!MAGAZINE_SECTION_ALIASES[key]) {
+    let key = params.section;
+    try {
+      key = decodeURIComponent(key);
+    } catch {
+      /* keep raw segment */
+    }
+    if (!MAGAZINE_SECTION_ALIASES[key.toLowerCase()]) {
       throw notFound();
     }
   },
