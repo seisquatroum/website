@@ -47,6 +47,17 @@ import studioPhoto from "@/assets/studio.jpeg";
 import startingPhoto from "@/assets/starting.jpg";
 import mixingPhoto from "@/assets/mixing.jpg";
 import communityPhoto from "@/assets/community.jpeg";
+import armandoTocaPhoto from "@/assets/espaco/Armando-Toca.jpg";
+import armandoBiaPhoto from "@/assets/espaco/Armando_et_Bia.jpg";
+import simPintaPhoto from "@/assets/espaco/Sim_pinta_aí.jpg";
+import catarinaCortaPhoto from "@/assets/espaco/Catarina_corta.jpg";
+import filipeCortaPhoto from "@/assets/espaco/Filipe_corta.jpg";
+import goisPedroPhoto from "@/assets/espaco/Góis_e_Pedro_corteNoturno.jpg";
+import estruturaPaineisPhoto from "@/assets/espaco/Estrutura_dos_painéis.jpg";
+import traseiroPainelPhoto from "@/assets/espaco/Traseiro_do_painel.jpg";
+import lameirasAjustaPhoto from "@/assets/espaco/Lameiras_ajusta-painel.jpg";
+import primeiroPainelPhoto from "@/assets/espaco/Primeiro painel_in_situ.jpg";
+import estudioVirtualPhoto from "@/assets/espaco/estudio-virtual.jpg";
 import {
   Dialog,
   DialogContent,
@@ -648,26 +659,50 @@ function OQuePolaroid({
   title,
   hoverText,
   rotate,
+  href,
+  badge,
 }: {
   src: string;
   title: string;
   hoverText: string;
   rotate: string;
+  href?: string;
+  badge?: string;
 }) {
-  return (
-    <div className={`oque-polaroid relative ${rotate}`}>
+  const stopFlip = (event: { stopPropagation: () => void }) => {
+    event.stopPropagation();
+  };
+  const inner = (
+    <>
       <div className="absolute left-1/2 top-[-10px] z-10 h-5 w-16 -translate-x-1/2 -rotate-6 bg-brand-accent/80 shadow-sm" />
       <div className="oque-polaroid-frame border-4 border-white bg-white p-1.5 sticker-shadow">
         <div
           className="oque-polaroid-photo aspect-[4/3] bg-cover bg-center"
           style={{ backgroundImage: `url(${src})` }}
         >
+          {badge && <span className="oque-polaroid-badge">{badge}</span>}
           <span className="oque-polaroid-hover-text">{hoverText}</span>
         </div>
         <p className="oque-polaroid-caption">{title}</p>
       </div>
-    </div>
+    </>
   );
+
+  if (href) {
+    return (
+      <a
+        href={href}
+        className={`oque-polaroid oque-polaroid--link relative block no-underline ${rotate}`}
+        onPointerDown={stopFlip}
+        onMouseDown={stopFlip}
+        onTouchStart={stopFlip}
+      >
+        {inner}
+      </a>
+    );
+  }
+
+  return <div className={`oque-polaroid relative ${rotate}`}>{inner}</div>;
 }
 
 function OQuePage({ locale }: { locale: Locale }) {
@@ -688,6 +723,12 @@ function OQuePage({ locale }: { locale: Locale }) {
               title={t(item.title, locale)}
               hoverText={t(item.hover, locale)}
               rotate={OQUE_ROTATES[index % OQUE_ROTATES.length]}
+              href={
+                "href" in item
+                  ? `${import.meta.env.BASE_URL}${item.href}`
+                  : undefined
+              }
+              badge={"href" in item ? "3D" : undefined}
             />
           ))}
         </div>
@@ -1301,6 +1342,187 @@ function ConcursoPage({ locale, sectionId }: { locale: Locale; sectionId?: strin
               : "are you our next resident band?"}
           </p>
         </div>
+      </div>
+    </ZPage>
+  );
+}
+
+function EspacoDiyPage({ locale, sectionId }: { locale: Locale; sectionId?: string }) {
+  const e = site.espaco;
+  const diyPhotos = [
+    {
+      src: simPintaPhoto,
+      alt: t(e.diyAlt.pinta, locale),
+      style: { left: "1%", top: "2%", width: "35%", transform: "rotate(-6deg)", zIndex: 12 },
+      tape: "bg-brand-accent/85 -rotate-6",
+    },
+    {
+      src: catarinaCortaPhoto,
+      alt: t(e.diyAlt.catarina, locale),
+      style: { left: "32%", top: "0%", width: "34%", transform: "rotate(3deg)", zIndex: 18 },
+      tape: "bg-brand-pink/80 rotate-3",
+    },
+    {
+      src: filipeCortaPhoto,
+      alt: t(e.diyAlt.filipe, locale),
+      style: { left: "64%", top: "4%", width: "34%", transform: "rotate(-3.5deg)", zIndex: 14 },
+      tape: "bg-brand-teal/85 -rotate-3",
+    },
+    {
+      src: goisPedroPhoto,
+      alt: t(e.diyAlt.noite, locale),
+      style: { left: "4%", top: "32%", width: "35%", transform: "rotate(5deg)", zIndex: 16 },
+      tape: "bg-brand-pink/80 rotate-6",
+    },
+    {
+      src: estruturaPaineisPhoto,
+      alt: t(e.diyAlt.estrutura, locale),
+      style: { left: "35%", top: "29%", width: "33%", transform: "rotate(-4deg)", zIndex: 11 },
+      tape: "bg-brand-accent/85 -rotate-3",
+    },
+    {
+      src: traseiroPainelPhoto,
+      alt: t(e.diyAlt.traseiro, locale),
+      style: { left: "63%", top: "33%", width: "35%", transform: "rotate(6deg)", zIndex: 17 },
+      tape: "bg-brand-teal/85 rotate-6",
+    },
+    {
+      src: lameirasAjustaPhoto,
+      alt: t(e.diyAlt.ajusta, locale),
+      style: { left: "10%", top: "62%", width: "37%", transform: "rotate(-5deg)", zIndex: 19 },
+      tape: "bg-brand-accent/85 -rotate-6",
+    },
+    {
+      src: primeiroPainelPhoto,
+      alt: t(e.diyAlt.insitu, locale),
+      style: { left: "46%", top: "61%", width: "38%", transform: "rotate(3.5deg)", zIndex: 15 },
+      tape: "bg-brand-pink/80 rotate-3",
+    },
+  ];
+
+  return (
+    <ZPage bg="paper" sectionId={sectionId} className="espaco-diy-page">
+      <WashiTape variant="teal" className="left-6 top-2 h-4 w-28 -rotate-6" />
+      <WashiTape variant="yellow" className="right-8 top-4 h-4 w-24 rotate-6" />
+      <div className="espaco-page-layout flex h-full min-h-0 flex-col">
+        <div className="flex shrink-0 items-center justify-between gap-2 pt-1">
+          <h2 className="-rotate-1">
+            <CutoutText size="mp-lg">{t(e.title, locale)}</CutoutText>
+          </h2>
+          <span className="inline-block shrink-0 rotate-3 border-2 border-brand-black bg-brand-accent px-2.5 py-0.5 font-marker text-[11px] uppercase tracking-wider text-brand-black shadow-[3px_3px_0_0_#1a1a1a]">
+            {t(e.diySticker, locale)}
+          </span>
+        </div>
+
+        <div className="espaco-diy-gallery relative mt-2 min-h-0 flex-1">
+          {diyPhotos.map((photo, idx) => (
+            <div
+              key={idx}
+              style={photo.style}
+              className="espaco-polaroid absolute transition-transform duration-200 hover:!z-30 hover:scale-105"
+            >
+              <span
+                aria-hidden="true"
+                className={`absolute left-1/2 top-[-6px] z-10 h-3 w-10 -translate-x-1/2 shadow-sm ${photo.tape}`}
+              />
+              <div className="border-[3px] border-white bg-white p-1 sticker-shadow">
+                <img
+                  src={photo.src}
+                  alt={photo.alt}
+                  className="block aspect-square w-full object-cover"
+                  loading="lazy"
+                  draggable={false}
+                />
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </ZPage>
+  );
+}
+
+function EspacoTourPage({ locale, sectionId }: { locale: Locale; sectionId?: string }) {
+  const e = site.espaco;
+  const stopFlip = (event: { stopPropagation: () => void }) => {
+    event.stopPropagation();
+  };
+
+  return (
+    <ZPage bg="magenta" sectionId={sectionId} className="espaco-tour-page">
+      <WashiTape variant="yellow" className="left-8 top-2 h-4 w-24 -rotate-3" />
+      <WashiTape variant="teal" className="right-6 top-5 h-4 w-20 rotate-6" />
+      <div className="espaco-page-layout flex h-full min-h-0 flex-col gap-3">
+        <div className="grid shrink-0 grid-cols-2 gap-3.5 pt-1">
+          <div className="relative -rotate-2 transition-transform duration-200 hover:z-20 hover:scale-[1.03]">
+            <span
+              aria-hidden="true"
+              className="absolute left-1/2 top-[-7px] z-10 h-4 w-12 -translate-x-1/2 -rotate-3 bg-brand-accent/85 shadow-sm"
+            />
+            <div className="border-4 border-white bg-white p-1 sticker-shadow">
+              <img
+                src={armandoTocaPhoto}
+                alt={t(e.bandsAlt.armando, locale)}
+                className="block h-[185px] w-full object-cover object-[center_18%]"
+                loading="lazy"
+                draggable={false}
+              />
+            </div>
+          </div>
+          <div className="relative rotate-2 transition-transform duration-200 hover:z-20 hover:scale-[1.03]">
+            <span
+              aria-hidden="true"
+              className="absolute left-1/2 top-[-7px] z-10 h-4 w-12 -translate-x-1/2 rotate-6 bg-brand-teal/85 shadow-sm"
+            />
+            <div className="border-4 border-white bg-white p-1 sticker-shadow">
+              <img
+                src={armandoBiaPhoto}
+                alt={t(e.bandsAlt.armandoBia, locale)}
+                className="block h-[185px] w-full object-cover object-[center_22%]"
+                loading="lazy"
+                draggable={false}
+              />
+            </div>
+          </div>
+        </div>
+
+        <a
+          href={`${import.meta.env.BASE_URL}estudio/`}
+          className="espaco-tour-card group relative mb-3 flex min-h-0 flex-1 flex-col -rotate-1 border-[3px] border-brand-black bg-brand-paper p-2 no-underline shadow-[6px_6px_0_0_#0a0507] transition-all hover:-translate-y-0.5 hover:shadow-[8px_8px_0_0_#f4c14d]"
+          onPointerDown={stopFlip}
+          onMouseDown={stopFlip}
+          onTouchStart={stopFlip}
+        >
+          <span
+            aria-hidden="true"
+            className="absolute -top-2.5 right-6 z-10 h-4 w-14 rotate-6 tape-strip"
+          />
+          <p className="mb-1.5 font-serif-display text-[15px] font-black italic leading-tight text-brand-black">
+            {t(e.tourTitle, locale)}
+          </p>
+          <div className="relative min-h-0 flex-1 overflow-hidden border-2 border-brand-black bg-brand-black">
+            <img
+              src={estudioVirtualPhoto}
+              alt={t(e.tourCta, locale)}
+              className="block h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+              draggable={false}
+            />
+            <span className="absolute left-2 top-2 border-2 border-brand-black bg-brand-accent px-1.5 py-0.5 font-mono-zine text-[9px] font-black uppercase tracking-wider text-brand-black shadow-[2px_2px_0_0_#0a0507]">
+              {t(e.tourBadge, locale)}
+            </span>
+          </div>
+          <div className="mt-2 flex shrink-0 items-center justify-between px-0.5">
+            <span className="font-marker text-[15px] uppercase tracking-tight text-brand-magenta-ink group-hover:text-brand-magenta">
+              {t(e.tourCta, locale)}
+            </span>
+            <span
+              aria-hidden="true"
+              className="border-2 border-brand-black bg-brand-pink px-2 py-0.5 font-mono-zine text-[10px] font-bold text-brand-black"
+            >
+              3D
+            </span>
+          </div>
+        </a>
       </div>
     </ZPage>
   );
@@ -2474,6 +2696,8 @@ export const MAGAZINE_SECTION_ALIASES: Record<string, MagazineSectionAlias> = {
   // PT canonic
   opencall: { pageKey: "concurso" },
   bandas: { pageKey: "banda" },
+  espaco: { pageKey: "espaco" },
+  "espaço": { pageKey: "espaco" },
   noticias: { pageKey: "noticias" },
   contactos: { pageKey: "contactos" },
   parceiros: { pageKey: "parceiros" },
@@ -2487,6 +2711,7 @@ export const MAGAZINE_SECTION_ALIASES: Record<string, MagazineSectionAlias> = {
   partners: { pageKey: "parceiros", locale: "en" },
   news: { pageKey: "noticias", locale: "en" },
   bands: { pageKey: "banda", locale: "en" },
+  space: { pageKey: "espaco", locale: "en" },
   why: { pageKey: "sobre", locale: "en" },
   what: { pageKey: "o-que", locale: "en" },
   "draw-me": { pageKey: "blank-contactos-pad", locale: "en" },
@@ -2501,6 +2726,8 @@ export const MAGAZINE_PAGE_TO_PATH: Record<string, string> = {
   junta: "/junta-te",
   banda: "/bandas",
   concurso: "/opencall",
+  espaco: "/espaço",
+  "espaco-visita": "/espaço",
   noticias: "/noticias",
   parceiros: "/parceiros",
   contactos: "/contactos",
@@ -2512,8 +2739,13 @@ export function sectionFromPath(
 ): MagazineSectionAlias | undefined {
   const clean = pathname.replace(/\/+$/, "") || "/";
   if (clean === "/") return undefined;
-  const segment = clean.replace(/^\//, "").toLowerCase();
-  return MAGAZINE_SECTION_ALIASES[segment];
+  let segment = clean.replace(/^\//, "");
+  try {
+    segment = decodeURIComponent(segment);
+  } catch {
+    /* keep raw segment */
+  }
+  return MAGAZINE_SECTION_ALIASES[segment.toLowerCase()];
 }
 
 export function pathFromPageKey(pageKey: string): string | undefined {
@@ -2988,6 +3220,16 @@ export function MagazineIndex({
         content: <ConcursoPage locale={locale} sectionId="concurso" />,
       },
       {
+        key: "espaco",
+        label: t(site.nav.espaco, locale),
+        content: <EspacoDiyPage locale={locale} sectionId="espaco" />,
+      },
+      {
+        key: "espaco-visita",
+        label: "",
+        content: <EspacoTourPage locale={locale} sectionId="espaco-visita" />,
+      },
+      {
         key: "noticias",
         label: t(site.nav.noticias, locale),
         content: (
@@ -3053,7 +3295,12 @@ export function MagazineIndex({
           label: page.label,
           sectionId: page.key,
           page: index,
-          keys: [page.key],
+          keys:
+            page.key === "sobre"
+              ? ["sobre", "origem"]
+              : page.key === "espaco"
+                ? ["espaco", "espaco-visita"]
+                : [page.key],
         }))
         .filter((item) => item.label.length > 0),
     [magazinePages],

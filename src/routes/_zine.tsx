@@ -36,7 +36,13 @@ function ZineLayout() {
 
   const onSharePathChange = useCallback(
     (path: string) => {
-      if (path === pathname) return;
+      let decodedPathname = pathname;
+      try {
+        decodedPathname = decodeURIComponent(pathname);
+      } catch {
+        /* keep raw pathname */
+      }
+      if (path === pathname || path === decodedPathname) return;
       if (path === "/") {
         void navigate({ to: "/", replace: true });
         return;

@@ -2134,8 +2134,42 @@
   z-index: 30;
 }
 
+.oque-polaroid--link {
+  transition: transform 0.18s ease, filter 0.18s ease;
+}
+
+.oque-polaroid--link:hover {
+  transform: translateY(-2px) rotate(-1deg);
+  z-index: 35;
+}
+
+.oque-polaroid--link:hover .oque-polaroid-frame {
+  box-shadow: 4px 5px 0 #f4c14d;
+}
+
+.oque-polaroid-badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  z-index: 2;
+  border: 2px solid var(--color-brand-black);
+  background: var(--color-brand-accent);
+  color: var(--color-brand-black);
+  padding: 1px 5px;
+  font-family: var(--font-mono-zine);
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  box-shadow: 2px 2px 0 var(--color-brand-black);
+}
+
 .oque-polaroid:hover {
   z-index: 5;
+}
+
+.oque-polaroid--link:hover {
+  z-index: 35;
 }
 
 .oque-polaroid-frame {
@@ -2200,6 +2234,20 @@
 .magazine-sheet .oque-page.zine-page > .zine-page-inner {
   padding-top: calc(3.6 * var(--mp-u));
   padding-bottom: calc(5.5 * var(--mp-u));
+}
+
+.magazine-sheet .espaco-diy-page.zine-page > .zine-page-inner {
+  padding-top: calc(4 * var(--mp-u));
+  padding-bottom: calc(6.6 * var(--mp-u));
+}
+
+.magazine-sheet .espaco-tour-page.zine-page > .zine-page-inner {
+  padding-top: calc(4 * var(--mp-u));
+  padding-bottom: calc(7.4 * var(--mp-u));
+}
+
+.espaco-page-layout {
+  overflow: visible;
 }
 
 .origem-page-layout {
